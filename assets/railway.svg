@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="848" height="60" viewBox="0 0 848 60" role="img" aria-labelledby="title">
+  <title id="title">听雨站，开往海边的列车</title>
+  <style>
+    .train { transform: translateX(492px); animation: ride 32s linear -20s infinite; }
+    .foam { animation: shine 3s ease-in-out infinite alternate; }
+    @keyframes ride { from { transform: translateX(-216px); } to { transform: translateX(856px); } }
+    @keyframes shine { from { opacity: .45; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .train, .foam { animation: none; } }
+  </style>
+  <defs>
+    <clipPath id="edge"><rect width="848" height="60" rx="7"/></clipPath>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#b9e3ff"/><stop offset=".55" stop-color="#fff2e1"/>
+    </linearGradient>
+    <g id="cloud" fill="white">
+      <path d="M0 12h6V9h7V5h6V2h14v3h6v5h9V8h11v3h9v3H0z"/>
+      <path d="M-11 17H9v1h-20zm71 0h23v1H60z"/>
+    </g>
+    <g id="pole" fill="#5b8499">
+      <path d="M0 0h2v52h-2zM-4 8h11v2H-4zM-2 17h7v1H-2z"/>
+      <path d="M-3 7V4h2v3zm6 0V4h2v3z"/>
+    </g>
+    <g id="bush">
+      <path fill="#419f8c" d="M0 14V9h4V6h4V3h9v2h6v4h6V6h8V4h5V0h8v4h6v5h4v5z"/>
+      <path fill="#8bcf91" d="M1 9h3V6h4V3h9v2h6v2h-9v2H9v2H1zm29 1V6h7V4h5V0h8v4h5v2H44v3h-8v1z"/>
+      <path fill="#fff1ae" d="M6 7h3v2H6zm8-3h2v2h-2zm22 4h2v2h-2zm7-5h3v2h-3z"/>
+    </g>
+    <pattern id="ties" width="12" height="5" patternUnits="userSpaceOnUse">
+      <path fill="#785772" d="M0 0h5v5H0z"/>
+    </pattern>
+    <g id="car">
+      <path fill="#3f5167" d="M1 13h68v2H1zm7 2h10v2H8zm42 0h10v2H50z"/>
+      <path fill="#7890a5" d="M10 1v-2h12v2zm33 0v-2h13v2z"/>
+      <path fill="#fff8ed" stroke="#926481" d="M1 14V3l3-2h59l3 3v10z"/>
+      <path fill="#f5799b" d="M2 9h63v3H2zM4 2h59v1H4z"/>
+      <path fill="#3a627d" d="M3 4h6v4H3zm9 0h4v4h-4zm6 0h4v4h-4zm8 0h7v4h-7zm9 0h7v4h-7zm11 0h4v4h-4zm6 0h4v4h-4zm7 0h6v4h-6z"/>
+      <path fill="#9bd5e8" d="M4 4h3L5 7H3zm24 0h3l-3 3h-2zm10 0h3l-3 3h-2zm23 0h3l-2 3h-3z"/>
+      <path fill="#ab9cac" d="M10 3h1v11h-1zm7 0h1v11h-1zm6 0h1v11h-1zm21 0h1v11h-1zm7 0h1v11h-1zm6 0h1v11h-1z"/>
+    </g>
+  </defs>
+  <g clip-path="url(#edge)" shape-rendering="crispEdges">
+    <rect width="848" height="60" fill="url(#sky)"/>
+    <circle cx="632" cy="19" r="11" fill="#ffdb91"/>
+    <use href="#cloud" x="43" y="3"/><use href="#cloud" x="265" y="11"/>
+    <use href="#cloud" x="481" y="1"/><use href="#cloud" x="706" y="7"/>
+    <path fill="#a2cbcd" d="M0 13h24l8 5h33l20 5h34l21 6h56v4H0zm365 19 35-6h14l11-4h18l26 10zm303 0 41-5h23l14-5h21l34-9h47v20z"/>
+    <path fill="#7fb5ac" d="M0 22h36l12 3h20l32 7H0zm741 10 46-6h13l18-6h30v13z"/>
+    <path fill="#7ed2dd" d="M0 32h848v20H0z"/>
+    <path stroke="#c5f4ee" stroke-width="2" d="M0 33h848M58 41h44m14-4h80m22 8h57m15-10h75m42 8h75m-13-5h54m50 7h94m55-8h74"/>
+    <path class="foam" stroke="white" stroke-width="2" d="M130 40h20m-54 6h10m99-10h15m95 6h28m42-6h15m123 6h22m54-7h70m-53 3h29m-36 4h57m35-2h10m9 5h26"/>
+    <path fill="none" stroke="#526f84" d="m190 12 4 2 4-2m7-6 4 2 4-2m358 13 4 2 4-2"/>
+    <path fill="none" stroke="#7899aa" d="M-90 8q106 8 212 0q106 8 212 0q106 8 212 0q106 8 212 0q106 8 212 0M-90 17h1060"/>
+    <use href="#pole" x="121"/><use href="#pole" x="333"/><use href="#pole" x="545"/><use href="#pole" x="757"/>
+    <path stroke="#7b9197" d="M0 47h848"/>
+    <path fill="#7c6a76" d="M0 51h848v9H0z"/><path fill="#ebc4ae" d="M0 52h848v4H0z"/>
+    <path fill="url(#ties)" d="M0 53h848v3H0z"/>
+    <g class="train">
+      <g transform="translate(0 34)">
+        <path stroke="#526177" fill="none" d="M86 0l-7-7 11-9h9m-20 9 6-4h12"/>
+        <use href="#car"/><use href="#car" x="69"/><use href="#car" x="138"/>
+        <path fill="#ffec94" d="M200 10h3v2h-3z"/>
+      </g>
+    </g>
+    <use href="#bush" x="-20" y="43"/><use href="#bush" x="34" y="49"/><use href="#bush" x="96" y="52"/>
+    <use href="#bush" x="256" y="54"/><use href="#bush" x="303" y="51"/><use href="#bush" x="559" y="54"/>
+    <use href="#bush" x="702" y="52"/><use href="#bush" x="755" y="46"/><use href="#bush" x="806" y="42"/>
+    <path fill="#516c7f" d="M44 32h3v25h-3zm46 0h3v25h-3z"/>
+    <rect x="39" y="26" width="59" height="21" rx="2" fill="#fffef6" stroke="#49697d"/>
+    <path fill="#f4859e" d="M40 42h57v4H40z"/>
+    <text x="68" y="39" font-family="sans-serif" font-size="11" font-weight="bold" text-anchor="middle" fill="#244c69" letter-spacing="2" shape-rendering="auto">听雨站</text>
+  </g>
+</svg>
