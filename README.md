@@ -8,11 +8,11 @@
 
 ### 开源项目
 
-<a href="https://jarvis0227.github.io/Jarvis0227/#theme"><img align="right" width="28%" src="./docs/preview.svg" alt="Aemeath 页面实录，查看手帐、Pure 和推荐友链"></a>
+<a href="https://jarvis0227.github.io/Jarvis0227/#theme"><img align="right" width="24%" src="./docs/preview.svg" alt="Aemeath 页面实录，查看手帐、Pure 和推荐友链"></a>
 
-**[Aemeath](https://github.com/Jarvis0227/Aemeath)**　<!-- stars -->`★ 159`<!-- /stars -->　[主题实录](https://jarvis0227.github.io/Jarvis0227/#theme)<br>基于 Firefly 改的 Astro 博客主题。[手帐版](https://rainzt.cn/?siteTheme=aemeath)和 [Pure 版](https://rainzt.cn/?siteTheme=pure)共用文章和评论。
+**[Aemeath](https://github.com/Jarvis0227/Aemeath)**&ensp;<!-- stars -->`★ 159`<!-- /stars -->&ensp;[演示](https://jarvis0227.github.io/Jarvis0227/#theme)<br>基于 Firefly 改的 Astro 博客主题。[手帐版](https://rainzt.cn/?siteTheme=aemeath)和 [Pure 版](https://rainzt.cn/?siteTheme=pure)共用文章和评论。
 
-**[听雨茶室](https://rainzt.cn/chat/)**　<!-- sites -->`9 站互联`<!-- /sites -->　[指南](https://rainzt.cn/posts/tingyu-tea-room-guide/) · [申请](https://github.com/Jarvis0227/federated-chat)<br>用 Matrix 连起各站的聊天室。点地图选两个站点，[试着传一封信](https://jarvis0227.github.io/Jarvis0227/#map)。
+**[听雨茶室](https://rainzt.cn/chat/)**&ensp;<!-- sites -->`9 站互联`<!-- /sites -->&ensp;[指南](https://rainzt.cn/posts/tingyu-tea-room-guide/) · [申请](https://github.com/Jarvis0227/federated-chat)<br>用 Matrix 连起各站的聊天室。点地图选两个站点，[试着传一封信](https://jarvis0227.github.io/Jarvis0227/#map)。
 
 <br clear="right">
 
