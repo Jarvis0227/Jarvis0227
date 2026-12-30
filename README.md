@@ -8,9 +8,20 @@
 
 ### 开源项目
 
-**[Aemeath](https://github.com/Jarvis0227/Aemeath)**　<!-- stars -->`★ 159`<!-- /stars -->　[手帐版](https://rainzt.cn/?siteTheme=aemeath) · [Pure 版](https://rainzt.cn/?siteTheme=pure)<br>基于 Firefly 改的 Astro 博客主题。两套布局共用文章和评论。
+<a href="https://jarvis0227.github.io/Jarvis0227/#theme"><img align="right" width="28%" src="./docs/preview.svg" alt="Aemeath 页面实录，查看手帐、Pure 和推荐友链"></a>
 
-**[听雨茶室](https://rainzt.cn/chat/)**　<!-- sites -->`9 站互联`<!-- /sites -->　[指南](https://rainzt.cn/posts/tingyu-tea-room-guide/) · [申请](https://github.com/Jarvis0227/federated-chat)<br>用 Matrix 连起各站的聊天室。你在自己的博客回我，我在茶室就能看到。
+**[Aemeath](https://github.com/Jarvis0227/Aemeath)**　<!-- stars -->`★ 159`<!-- /stars -->　[主题实录](https://jarvis0227.github.io/Jarvis0227/#theme)<br>基于 Firefly 改的 Astro 博客主题。[手帐版](https://rainzt.cn/?siteTheme=aemeath)和 [Pure 版](https://rainzt.cn/?siteTheme=pure)共用文章和评论。
+
+**[听雨茶室](https://rainzt.cn/chat/)**　<!-- sites -->`9 站互联`<!-- /sites -->　[指南](https://rainzt.cn/posts/tingyu-tea-room-guide/) · [申请](https://github.com/Jarvis0227/federated-chat)<br>用 Matrix 连起各站的聊天室。点地图选两个站点，[试着传一封信](https://jarvis0227.github.io/Jarvis0227/#map)。
+
+<br clear="right">
+
+<a href="https://jarvis0227.github.io/Jarvis0227/#map">
+  <picture>
+    <source media="(max-width: 700px)" srcset="./docs/network-small.svg">
+    <img width="100%" src="./docs/network.svg" alt="听雨茶室互联地图 · 信封为同步演示，点击选择站点">
+  </picture>
+</a>
 
 ### 最近文章
 
@@ -24,4 +35,11 @@
 
 [全部文章](https://rainzt.cn/archive/)　·　[友链](https://rainzt.cn/friends/)　·　[RSS](https://rainzt.cn/rss.xml)
 
-<a href="https://rainzt.cn/"><img width="100%" src="./assets/railway.svg" alt="听雨站 · 回到朝朝听雨"></a>
+<a href="https://jarvis0227.github.io/Jarvis0227/#activity">
+  <picture>
+    <source media="(max-width: 700px)" srcset="./docs/dashboard-small.svg">
+    <img width="100%" src="./docs/dashboard.svg" alt="GitHub 近 30 天公开贡献、文章数、互联站点和 Aemeath 语言占比">
+  </picture>
+</a>
+
+<a href="https://jarvis0227.github.io/Jarvis0227/#activity"><img width="100%" src="./docs/town.svg" alt="听雨站 · 提交点亮窗户，站点变成车站，写完文章会有一封信"></a>

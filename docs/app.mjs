@@ -1,0 +1,128 @@
+import {network, stations, route} from './map.mjs';
+
+const $ = id => document.getElementById(id);
+const media = matchMedia('(max-width:650px)');
+const reduce = matchMedia('(prefers-reduced-motion:reduce)');
+const shots = [...document.querySelectorAll('[data-shot]')];
+function change(button) {
+  shots.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  $('film').alt = 'Aemeath · '+button.textContent;
+  $('film').src = reduce.matches && button.dataset.shot==='glow.webp' ? 'spark5.webp' : button.dataset.shot;
+}
+shots.forEach(b=>b.onclick=()=>change(b));
+change(shots[reduce.matches?1:0]);
+
+function nav(){
+  document.querySelectorAll('nav a').forEach(link=>link.setAttribute('aria-current',String((location.hash||'#map')===link.hash)));
+}
+window.addEventListener('hashchange',nav);
+nav();
+
+async function load(){
+  const response=await fetch('./data.json',{cache:'no-cache'});
+  if (!response.ok) throw Error('不能读取公开快照');
+  const data=await response.json(), sites=data.sites;
+  $('count').textContent=sites.length+' 站互联';
+  $('date').textContent='更新于 '+data.day;
+  const total=data.activity.reduce((acc,day)=>acc+day.contributionCount,0);
+  $('summary').textContent='Aemeath 获得 '+data.stars+' 个 Star，茶室登记了 '+sites.length+' 个站点，博客 RSS 收录 '+data.articles.total+' 篇文章。GitHub 近 30 天有 '+total+' 次公开贡献。语言占比按 Aemeath 仓库的代码字节数计算。';
+  const from=$('from'),to=$('to'),map=$('network'),send=$('send'),swap=$('swap');
+  const submit=send.querySelector('button');
+  for(const [index,site] of sites.entries()){
+    for(const input of [from,to])input.add(new Option(site.name,index));
+  }
+  to.selectedIndex=sites.length>1?1:0;
+  let points=[],busy=false;
+  function refresh(){
+    const src=from.selectedIndex,dst=to.selectedIndex;
+    for(const option of to.options)option.disabled=option.index===src;
+    map.querySelectorAll('.station').forEach((el,i)=>{
+      el.setAttribute('aria-pressed', String(i===dst));
+      el.classList.remove('arrived');
+    });
+    map.querySelectorAll('[data-wire]').forEach(el=>el.classList.toggle('active',[src,dst].includes(Number(el.dataset.wire))));
+    const target=sites[dst];
+    $('visit').href=target.link;
+    $('visit').textContent='打开「'+target.name+'」聊天室 ↗';
+    submit.disabled=sites.length<2;
+    $('delivery').hidden=true;
+    $('status').textContent='仅在本页模拟，内容不会发到真实聊天室。';
+  }
+  function draw(){
+    const small=media.matches;
+    points=stations(sites,small).points;
+    map.innerHTML=network(sites,small,id=>data.icons[id]?'icons/'+id+'.'+data.icons[id]:'',true);
+    map.querySelectorAll('image').forEach(img=>img.addEventListener('error',()=>img.remove()));
+    map.querySelectorAll('.station').forEach((node,i)=>{
+      function select(){
+        if(busy)return;
+        if(from.selectedIndex===i)from.selectedIndex=to.selectedIndex;
+        to.selectedIndex=i;
+        refresh();
+      }
+      node.onclick=select;
+      node.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select()}};
+    });
+    refresh();
+  }
+  from.onchange=()=>{
+    if(to.selectedIndex===from.selectedIndex)to.selectedIndex=(from.selectedIndex+1)%sites.length;
+    refresh();
+  };
+  to.onchange=refresh;
+  swap.onclick=()=>{
+    const index=from.selectedIndex;
+    from.selectedIndex=to.selectedIndex;to.selectedIndex=index;refresh();
+  };
+  media.addEventListener('change',()=>{if(!busy)draw()});
+  draw();
+  send.onsubmit=async e=>{
+    e.preventDefault();
+    const message=$('message').value.trim(),src=from.selectedIndex,dst=to.selectedIndex;
+    if(busy||src===dst)return;
+    if(!message){$('status').textContent='写点内容再发送吧。';$('message').focus();return}
+    busy=true;
+    const mobile=media.matches;
+    const controls=[from,to,swap,submit,$('message')];
+    controls.forEach(el=>el.disabled=true);
+    $('delivery').hidden=true;
+    map.querySelectorAll('.arrived').forEach(el=>el.classList.remove('arrived'));
+    const svg=map.querySelector('svg');
+    const mid=points[0];
+    const legs=src && dst?[[points[src],mid],[mid,points[dst]]]:[[points[src],points[dst]]];
+    try {
+      for(const [i,[start,end]] of legs.entries()){
+        $('status').textContent=i===0?'模拟中 · '+sites[src].name+' 发出消息':'模拟中 · 同步到 '+sites[dst].name;
+        const d=route(start,end);
+        const packet=document.createElementNS(svg.namespaceURI,'g');
+        packet.innerHTML='<circle r="17" fill="#d06692" opacity=".28"/><rect x="-12" y="-8" width="24" height="16" rx="4" fill="#fff" stroke="#b74171" stroke-width="2"/><path d="M-10 -6L0 1 10 -6" stroke="#b74171" stroke-width="2" fill="none"/>';
+        const path=document.createElementNS(svg.namespaceURI,'path');
+        path.setAttribute('d',d);
+        svg.append(packet);
+        const length=path.getTotalLength();
+        const duration=reduce.matches?0:legs.length===1?1400:900;
+        if(duration) await new Promise(done=>{
+          const begin=performance.now();
+          function tick(now){
+            const fraction=Math.max(0,Math.min(1,(now-begin)/duration));
+            const p=path.getPointAtLength(length*fraction);
+            packet.setAttribute('transform','translate('+p.x+' '+p.y+')');
+            if(fraction<1)requestAnimationFrame(tick);else done();
+          }
+          requestAnimationFrame(tick);
+        });
+        packet.remove();
+      }
+    }finally{
+      busy=false;controls.forEach(el=>el.disabled=false);
+      if(mobile!==media.matches)draw();
+    }
+    map.querySelector('[data-index="'+dst+'"]').classList.add('arrived');
+    $('status').textContent='模拟送达 · 没有向外部发送任何内容。';
+    $('delivery').hidden=false;
+    $('delivery').querySelector('.route').textContent=sites[src].name+' → '+sites[dst].name;
+    $('delivery').querySelector('.bubble').textContent=message;
+  };
+  if(['#theme','#activity'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
+}
+load().catch(()=>{$('status').textContent='站点列表加载失败，请刷新后重试。'});

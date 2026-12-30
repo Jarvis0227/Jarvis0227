@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="200" viewBox="0 0 390 200">
+    <title>截至 12.30 · GitHub 近 30 天公开贡献 11 · Aemeath 语言按代码字节统计</title>
+    <style>
+      text{font-family:system-ui,'Microsoft YaHei',sans-serif; font-variant-numeric:tabular-nums}
+      .sub{fill:#455975;font-size:12px}.head{fill:#293f62;font-size:13px;font-weight:650}
+      .digits{transform:translateY(-136px);animation:count 1.1s ease-out .28s}
+      .curve{stroke-dasharray:1;animation:trace 1.75s ease-out .28s}
+      .bar{transform-origin:77px 0;animation:grow 1.25s ease-out .28s}
+      @keyframes count{from{transform:translateY(0)}}
+      @keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+      @keyframes grow{from{transform:scaleX(0)}}
+      @media(prefers-reduced-motion:reduce){.digits,.bar,.curve{animation:none}}
+    </style>
+    <rect width="100%" height="100%" rx="13" fill="#f2f7fd"/>
+
+    <g transform="translate(20 26)"><text class="head">Rain / 12.30</text>
+      <g transform="translate(0 12)">
+    <svg width="75" height="34" overflow="hidden" viewBox="0 0 75 34">
+    <g class="digits" font-size="26" font-weight="740" fill="#9d5b85"><text x="0" y="27">159</text><text x="0" y="61">40</text><text x="0" y="95">102</text><text x="0" y="129">142</text><text x="0" y="163">159</text></g></svg>
+    <text y="53" class="sub">Stars</text></g><g transform="translate(85 12)">
+    <svg width="75" height="34" overflow="hidden" viewBox="0 0 75 34">
+    <g class="digits" font-size="26" font-weight="740" fill="#24857e"><text x="0" y="27">9</text><text x="0" y="61">2</text><text x="0" y="95">6</text><text x="0" y="129">8</text><text x="0" y="163">9</text></g></svg>
+    <text y="53" class="sub">互联站点</text></g><g transform="translate(170 12)">
+    <svg width="75" height="34" overflow="hidden" viewBox="0 0 75 34">
+    <g class="digits" font-size="26" font-weight="740" fill="#396ead"><text x="0" y="27">35</text><text x="0" y="61">9</text><text x="0" y="95">22</text><text x="0" y="129">31</text><text x="0" y="163">35</text></g></svg>
+    <text y="53" class="sub">RSS 文章</text></g>
+    </g>
+    <g transform="translate(22 127)">
+      <text class="head">近 30 天 · GitHub 贡献</text><text class="head" text-anchor="end" x="216">11</text>
+      <g transform="translate(0 12)">
+        <path d="M0 9H216M0 28H216M0 47H216" stroke="#cad8e7" stroke-dasharray="3 3"/>
+        <polyline class="curve" pathLength="1" points="0.00,47.00 7.45,47.00 14.90,47.00 22.34,47.00 29.79,47.00 37.24,47.00 44.69,47.00 52.14,47.00 59.59,47.00 67.03,47.00 74.48,47.00 81.93,47.00 89.38,47.00 96.83,47.00 104.28,47.00 111.72,47.00 119.17,47.00 126.62,47.00 134.07,47.00 141.52,47.00 148.97,47.00 156.41,47.00 163.86,47.00 171.31,47.00 178.76,47.00 186.21,47.00 193.66,47.00 201.10,47.00 208.55,47.00 216.00,8.00" stroke="#659edb" fill="none" stroke-width="2.2" stroke-linejoin="round"/><circle cx="0" cy="47" r="1.45" fill="#89aeda"><title>2026-12-01 · 0</title></circle><circle cx="7.448275862068965" cy="47" r="1.45" fill="#89aeda"><title>2026-12-02 · 0</title></circle><circle cx="14.89655172413793" cy="47" r="1.45" fill="#89aeda"><title>2026-12-03 · 0</title></circle><circle cx="22.344827586206897" cy="47" r="1.45" fill="#89aeda"><title>2026-12-04 · 0</title></circle><circle cx="29.79310344827586" cy="47" r="1.45" fill="#89aeda"><title>2026-12-05 · 0</title></circle><circle cx="37.241379310344826" cy="47" r="1.45" fill="#89aeda"><title>2026-12-06 · 0</title></circle><circle cx="44.689655172413794" cy="47" r="1.45" fill="#89aeda"><title>2026-12-07 · 0</title></circle><circle cx="52.13793103448276" cy="47" r="1.45" fill="#89aeda"><title>2026-12-08 · 0</title></circle><circle cx="59.58620689655172" cy="47" r="1.45" fill="#89aeda"><title>2026-12-09 · 0</title></circle><circle cx="67.03448275862068" cy="47" r="1.45" fill="#89aeda"><title>2026-12-10 · 0</title></circle><circle cx="74.48275862068965" cy="47" r="1.45" fill="#89aeda"><title>2026-12-11 · 0</title></circle><circle cx="81.93103448275862" cy="47" r="1.45" fill="#89aeda"><title>2026-12-12 · 0</title></circle><circle cx="89.37931034482759" cy="47" r="1.45" fill="#89aeda"><title>2026-12-13 · 0</title></circle><circle cx="96.82758620689656" cy="47" r="1.45" fill="#89aeda"><title>2026-12-14 · 0</title></circle><circle cx="104.27586206896552" cy="47" r="1.45" fill="#89aeda"><title>2026-12-15 · 0</title></circle><circle cx="111.72413793103448" cy="47" r="1.45" fill="#89aeda"><title>2026-12-16 · 0</title></circle><circle cx="119.17241379310344" cy="47" r="1.45" fill="#89aeda"><title>2026-12-17 · 0</title></circle><circle cx="126.62068965517241" cy="47" r="1.45" fill="#89aeda"><title>2026-12-18 · 0</title></circle><circle cx="134.06896551724137" cy="47" r="1.45" fill="#89aeda"><title>2026-12-19 · 0</title></circle><circle cx="141.51724137931035" cy="47" r="1.45" fill="#89aeda"><title>2026-12-20 · 0</title></circle><circle cx="148.9655172413793" cy="47" r="1.45" fill="#89aeda"><title>2026-12-21 · 0</title></circle><circle cx="156.41379310344828" cy="47" r="1.45" fill="#89aeda"><title>2026-12-22 · 0</title></circle><circle cx="163.86206896551724" cy="47" r="1.45" fill="#89aeda"><title>2026-12-23 · 0</title></circle><circle cx="171.31034482758622" cy="47" r="1.45" fill="#89aeda"><title>2026-12-24 · 0</title></circle><circle cx="178.75862068965517" cy="47" r="1.45" fill="#89aeda"><title>2026-12-25 · 0</title></circle><circle cx="186.20689655172413" cy="47" r="1.45" fill="#89aeda"><title>2026-12-26 · 0</title></circle><circle cx="193.6551724137931" cy="47" r="1.45" fill="#89aeda"><title>2026-12-27 · 0</title></circle><circle cx="201.10344827586206" cy="47" r="1.45" fill="#89aeda"><title>2026-12-28 · 0</title></circle><circle cx="208.55172413793105" cy="47" r="1.45" fill="#89aeda"><title>2026-12-29 · 0</title></circle><circle cx="216" cy="8" r="3" fill="#408bdb"><title>2026-12-30 · 11</title></circle>
+      </g>
+    </g>
+    <g transform="translate(261 26)">
+      <text class="head">Aemeath</text>
+      <text y="24" class="sub">Astro</text><text y="24" class="sub" text-anchor="end" x="114">46%</text><text y="46" class="sub">Svelte</text><text y="46" class="sub" text-anchor="end" x="114">22%</text><text y="68" class="sub">TypeScript</text><text y="68" class="sub" text-anchor="end" x="114">20%</text>
+    </g>
+    <path d="M20 103h350" stroke="#d5e0ef"/>
+    <g transform="translate(261 121)"><rect x="0" y="0" width="110" height="7" rx="3" fill="#dfe9f5"/><rect y="0" width="50.05193342355427" height="7" rx="3" fill="#9484da"/><rect x="0" y="23" width="110" height="7" rx="3" fill="#dfe9f5"/><rect y="23" width="24.223323623580672" height="7" rx="3" fill="#e78b9d"/><rect x="0" y="46" width="110" height="7" rx="3" fill="#dfe9f5"/><rect y="46" width="21.849342735014524" height="7" rx="3" fill="#5fa2dc"/></g>
+  </svg>

@@ -2,8 +2,9 @@
 
 import json
 import os
+import re
 import time
-from datetime import timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import escape
 from pathlib import Path
@@ -17,11 +18,28 @@ LOCAL = timezone(timedelta(hours=8))
 THEME_API = "https://api.github.com/repos/Jarvis0227/Aemeath"
 
 
+DOCS = README.parent / "docs"
+SNAPSHOT = DOCS / "data.json"
+GRAPH = "https://api.github.com/graphql"
+MEMBERS = "https://raw.githubusercontent.com/Jarvis0227/federated-chat/main/members.json"
+FEED = "https://rainzt.cn/rss.xml"
+QUERY = """query {
+  user(login:"Jarvis0227") {
+    contributionsCollection {
+      contributionCalendar { weeks { contributionDays {date contributionCount} } }
+    }
+  }
+}"""
+
+
 def download(url):
     for attempt in range(3):
         try:
             req = Request(url, headers={"User-Agent": "Jarvis0227/profile-readme"})
-            if url == THEME_API and (token := os.environ.get("GITHUB_TOKEN")):
+            if url == GRAPH:
+                req.data = json.dumps({"query": QUERY}).encode()
+                req.add_header("Content-Type", "application/json")
+            if url.startswith("https://api.github.com/") and (token := os.environ.get("GITHUB_TOKEN")):
                 req.add_unredirected_header("Authorization", f"Bearer {token}")
             with urlopen(req, timeout=20) as response:
                 result = response.read(8_000_001)
@@ -34,25 +52,31 @@ def download(url):
             time.sleep(2 ** attempt)
 
 
-def stars(data):
-    repo = json.loads(data)
-    count = repo["stargazers_count"]
-    if repo["full_name"] != "Jarvis0227/Aemeath" or type(count) is not int or count < 0:
-        raise ValueError("Invalid repository data")
-    return f"`★ {count:,}`"
+def theme(data):
+    obj = json.loads(data)
+    count = obj["stargazers_count"]
+    if obj["full_name"] != "Jarvis0227/Aemeath" or type(count) is not int or count < 0:
+        raise ValueError("Invalid repository")
+    return count
 
 
-def sites(data):
-    members = json.loads(data)
-    if not isinstance(members, list) or not members:
-        raise ValueError("No registered sites")
-    urls = {entry["siteUrl"].rstrip("/") for entry in members}
-    if not all(urlsplit(url).hostname for url in urls):
-        raise ValueError("Invalid site URL")
-    return f"`{len(urls)} 站互联`"
+def members(data):
+    result = {}
+    for site in json.loads(data):
+        key = site["githubUsername"]
+        link = site["chatUrl"].strip()
+        dest = urlsplit(link)
+        if not re.fullmatch(r"[a-zA-Z0-9-]{1,39}", key):
+            continue
+        if dest.scheme != "https" or not dest.hostname or dest.username or "\\" in link:
+            continue
+        result[key] = dict(id=key, name=site["siteName"].strip()[:40], link=link)
+    if "Jarvis0227" not in result:
+        raise ValueError("Missing home station")
+    return [result.pop("Jarvis0227"), *result.values()]
 
 
-def posts(data):
+def articles(data):
     articles = {}
     for item in ElementTree.fromstring(data).findall("./channel/item"):
         link = item.findtext("link", "").strip()
@@ -71,39 +95,102 @@ def posts(data):
         articles[link] = published.astimezone(LOCAL), title
     if not articles:
         raise ValueError("No valid articles")
-    # Pinned posts can precede newer articles in the feed.
-    newest = sorted(articles.items(), key=lambda pair: pair[1][0], reverse=True)[:3]
+    newest = sorted(articles.items(), key=lambda pair: pair[1][0], reverse=True)
+    return dict(total=len(newest), latest=[
+        dict(date=date.date().isoformat(), title=title, url=link)
+        for link, (date, title) in newest[:3]
+    ])
+
+
+def activity(data):
+    weeks = json.loads(data)["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+    days = [row for week in weeks for row in week["contributionDays"]][-30:]
+    if len(days) != 30 or not all(type(d["contributionCount"]) is int for d in days):
+        raise ValueError("Incomplete calendar")
+    return days
+
+
+def languages(data):
+    items = json.loads(data)
+    if not items or not all(type(n) is int and n > 0 for n in items.values()):
+        raise ValueError("Empty languages")
+    return dict(sorted(items.items(), key=lambda kv: -kv[1]))
+
+
+def count_commits(data):
+    items = json.loads(data)
+    if not isinstance(items, list):
+        raise ValueError("Invalid commits")
+    return len(items)
+
+
+def update_readme(text, data):
     rows = [
-        f'<samp>{date:%m.%d}</samp> <a href="{escape(link)}">{escape(title)}</a>'
-        for link, (date, title) in newest
+        f'<samp>{item["date"][5:].replace("-", ".")}</samp> <a href="{escape(item["url"])}">{escape(item["title"])}</a>'
+        for item in data["articles"]["latest"]
     ]
-    return "\n<p>\n" + "<br>\n".join(rows) + "\n</p>\n"
-
-
-SOURCES = {
-    "stars": (THEME_API, stars),
-    "sites": ("https://raw.githubusercontent.com/Jarvis0227/federated-chat/main/members.json", sites),
-    "posts": ("https://rainzt.cn/rss.xml", posts),
-}
-
-
-def refresh(text, fetch=download):
-    for tag, (url, render) in SOURCES.items():
+    blocks = {
+        "stars": f"`★ {data['stars']:,}`",
+        "sites": f"`{len(data['sites'])} 站互联`",
+        "posts": "\n<p>\n" + "<br>\n".join(rows) + "\n</p>\n",
+    }
+    for tag, contents in blocks.items():
         start, end = f"<!-- {tag} -->", f"<!-- /{tag} -->"
         if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
             raise ValueError(f"Expected one {tag} section in README")
-        try:
-            contents = render(fetch(url))
-        except (OSError, ValueError, KeyError, AttributeError, TypeError, ElementTree.ParseError) as error:
-            reason = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
-            print(f"::warning::Keeping the previous {tag} section ({reason})")
-            continue
         text = text[:text.index(start) + len(start)] + contents + text[text.index(end):]
     return text
 
 
+def refresh(previous, fetch=download):
+    today = datetime.now(LOCAL).date()
+    since = (today - timedelta(days=29)).isoformat()
+    sources = {
+        "stars": (THEME_API, theme),
+        "sites": (MEMBERS, members),
+        "articles": (FEED, articles),
+        "activity": (GRAPH, activity),
+        "languages": (THEME_API + "/languages", languages),
+        "commits": (THEME_API + "/commits?per_page=24&since=" + since + "T00:00:00Z", count_commits),
+    }
+    updated = dict(previous, day=today.isoformat())
+    for tag, (url, parse) in sources.items():
+        try:
+            updated[tag] = parse(fetch(url))
+        except (OSError, ValueError, KeyError, AttributeError, TypeError, ElementTree.ParseError) as error:
+            if tag not in previous:
+                raise
+            reason = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+            print(f"::warning::Keeping previous {tag} ({reason})")
+    return updated
+
+
+def cache_icon(member):
+    # Never fetch an arbitrary URL supplied by a new member in Actions.
+    name = member["id"]
+    path = DOCS / "icons" / (name + ".jpg")
+    if path.exists() or path.with_suffix(".png").exists() or not re.fullmatch(r"[a-zA-Z0-9-]{1,39}", name):
+        return
+    try:
+        user = json.loads(download("https://api.github.com/users/" + name))
+        number = int(user["id"])
+        icon = download(f"https://avatars.githubusercontent.com/u/{number}?s=96")
+        if len(icon) < 30000 and icon.startswith((b"\xff\xd8\xff", b"\x89PNG")):
+            path.with_suffix(".png" if icon.startswith(b"\x89") else ".jpg").write_bytes(icon)
+    except (OSError, KeyError, TypeError, ValueError):
+        print("::warning::Using an initial for a missing avatar")
+
+
+def save(data):
+    data["icons"] = {site["id"]: ext for site in data["sites"] for ext in ["jpg", "png"]
+                     if (DOCS / "icons" / (site["id"] + "." + ext)).is_file()}
+    text = update_readme(README.read_text(encoding="utf-8"), data)
+    README.write_text(text, encoding="utf-8", newline="\n")
+    SNAPSHOT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
 if __name__ == "__main__":
-    current = README.read_text(encoding="utf-8")
-    updated = refresh(current)
-    if current != updated:
-        README.write_text(updated, encoding="utf-8", newline="\n")
+    data = refresh(json.loads(SNAPSHOT.read_text(encoding="utf-8")))
+    for member in data["sites"]:
+        cache_icon(member)
+    save(data)
