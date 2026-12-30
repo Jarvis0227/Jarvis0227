@@ -1,23 +1,28 @@
 """Refresh the public counters and newest posts without touching the rest of README.md."""
 
 import json
+import os
 import time
 from datetime import timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import escape
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
 README = Path(__file__).resolve().parents[1] / "README.md"
 LOCAL = timezone(timedelta(hours=8))
+THEME_API = "https://api.github.com/repos/Jarvis0227/Aemeath"
 
 
 def download(url):
     for attempt in range(3):
         try:
             req = Request(url, headers={"User-Agent": "Jarvis0227/profile-readme"})
+            if url == THEME_API and (token := os.environ.get("GITHUB_TOKEN")):
+                req.add_unredirected_header("Authorization", f"Bearer {token}")
             with urlopen(req, timeout=20) as response:
                 result = response.read(8_000_001)
             if len(result) > 8_000_000:
@@ -76,7 +81,7 @@ def posts(data):
 
 
 SOURCES = {
-    "stars": ("https://api.github.com/repos/Jarvis0227/Aemeath", stars),
+    "stars": (THEME_API, stars),
     "sites": ("https://raw.githubusercontent.com/Jarvis0227/federated-chat/main/members.json", sites),
     "posts": ("https://rainzt.cn/rss.xml", posts),
 }
@@ -90,7 +95,8 @@ def refresh(text, fetch=download):
         try:
             contents = render(fetch(url))
         except (OSError, ValueError, KeyError, AttributeError, TypeError, ElementTree.ParseError) as error:
-            print(f"::warning::Keeping the previous {tag} section ({type(error).__name__})")
+            reason = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+            print(f"::warning::Keeping the previous {tag} section ({reason})")
             continue
         text = text[:text.index(start) + len(start)] + contents + text[text.index(end):]
     return text

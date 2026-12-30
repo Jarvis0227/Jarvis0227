@@ -8,7 +8,7 @@
 
 ### 开源项目
 
-**[Aemeath](https://github.com/Jarvis0227/Aemeath)**　<!-- stars -->`★ 159`<!-- /stars -->　[手帐版](https://rainzt.cn/?siteTheme=aemeath) · [Pure 版](https://rainzt.cn/?siteTheme=pure)<br>我从 Firefly 改出来的 Astro 博客主题。切换布局后，文章和评论都还在原处。
+**[Aemeath](https://github.com/Jarvis0227/Aemeath)**　<!-- stars -->`★ 159`<!-- /stars -->　[手帐版](https://rainzt.cn/?siteTheme=aemeath) · [Pure 版](https://rainzt.cn/?siteTheme=pure)<br>基于 Firefly 改的 Astro 博客主题。两套布局共用文章和评论。
 
 **[听雨茶室](https://rainzt.cn/chat/)**　<!-- sites -->`9 站互联`<!-- /sites -->　[指南](https://rainzt.cn/posts/tingyu-tea-room-guide/) · [申请](https://github.com/Jarvis0227/federated-chat)<br>用 Matrix 连起各站的聊天室。你在自己的博客回我，我在茶室就能看到。
 
