@@ -38,8 +38,6 @@
 <a href="https://jarvis0227.github.io/Jarvis0227/#activity">
   <picture>
     <source media="(max-width: 700px)" srcset="./docs/dashboard-small.svg">
-    <img width="100%" src="./docs/dashboard.svg" alt="GitHub 近 30 天公开贡献、文章数、互联站点和 Aemeath 语言占比">
+    <img width="100%" src="./docs/dashboard.svg" alt="听雨站纪念票 · Aemeath 星标、茶室互联站点、博客文章和近 30 天贡献（含私仓），点击查看明细">
   </picture>
 </a>
-
-<a href="https://jarvis0227.github.io/Jarvis0227/#activity"><img width="100%" src="./docs/town.svg" alt="听雨站 · 提交点亮窗户，站点变成车站，写完文章会有一封信"></a>

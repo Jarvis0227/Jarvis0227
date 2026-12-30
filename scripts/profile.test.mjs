@@ -2,6 +2,7 @@ import {readFileSync, statSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {network,stations} from '../docs/map.mjs';
+import {ticket} from './ticket.mjs';
 import {town} from './town.mjs';
 
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8');
@@ -54,4 +55,21 @@ test('published snapshots have valid destinations, real counts and working asset
     assert.ok(statSync(new URL('../'+match[1],import.meta.url)).size<1000000);
   }
   assert.ok(snapshot.articles.latest.every(article=>read('README.md').includes(article.url)));
+});
+
+test('the profile ticket contains a single train and four exact figures even on quiet days',()=>{
+  assert.ok(!read('README.md').includes('town.svg'));
+  for(const small of [false,true]){
+    for(const contributions of [0,7]){
+      const data={...snapshot,activity:snapshot.activity.map(day=>({...day,contributionCount:contributions}))};
+      const result=ticket(data,town(track,data),small);
+      assert.ok(result.includes('GitHub 贡献 '+contributions*30+' 次'));
+      assert.deepEqual(Array.from(result.matchAll(/class="value"[^>]*>(\d+)</g),m=>Number(m[1])),
+        [data.stars,data.sites.length,data.articles.total,contributions*30]);
+      assert.equal((result.match(/class="train"/g)||[]).length,1);
+      assert.ok(result.includes('prefers-reduced-motion:reduce'));
+      assert.ok(!result.includes('<polyline'));
+      assert.ok(result.includes('viewBox="0 0 '+(small?'390 184':'848 190')+'"'));
+    }
+  }
 });

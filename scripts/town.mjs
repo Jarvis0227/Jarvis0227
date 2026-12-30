@@ -1,7 +1,7 @@
 // A miniature waterfront above the original track. The same snapshot always
 // generates the same skyline, even when an Actions run is retried.
 import {esc} from '../docs/map.mjs';
-export function town(track, data) {
+export function town(track, data, stopInset=10) {
   const month=Number(data.day.slice(5,7));
   const season=Math.floor(month%12/3);
   const [name,leaf,flower]=[
@@ -29,7 +29,7 @@ export function town(track, data) {
       ${repeat(4,j=>`<rect x="${-18+j%2*24}" y="${-19+Math.floor(j/2)*12}" width="11" height="8" fill="#4e738d"/>${i+6*j<data.commits?`<rect class="lights" x="${-17+j%2*24}" y="${-18+Math.floor(j/2)*12}" width="9" height="6" fill="#fff485"/>`:''}`)}
     </g>`).join('');
   const stops=data.sites.map(({name},i)=>{
-    const x=Math.floor(10+i*828/Math.max(1,data.sites.length-1));
+    const x=Math.floor(stopInset+i*(848-2*stopInset)/Math.max(1,data.sites.length-1));
     return `<g><title>${esc(name)}</title><circle cx="${x}" cy="116" r="3.8" fill="#fff" stroke="#db708e" stroke-width="2"/></g>`;
   }).join('');
   const flakes=season===2?'':repeat(36,i=>`<rect x="${rnd(846)}" y="${rnd(114)-24}" width="${season?4:2}" height="2" rx="1" fill="${flower}"/>`);
@@ -53,7 +53,7 @@ export function town(track, data) {
     </g>
     <g class="snow">${flakes}</g>
     <rect y="106" width="848" height="20" fill="#f8f1ed"/>
-    <path d="M10 116H838" stroke="#e9a3b8" stroke-width="2"/>${stops}`;
+    <path d="M${stopInset} 116H${848-stopInset}" stroke="#e9a3b8" stroke-width="2"/>${stops}`;
   return track.slice(0,track.indexOf('<g clip-path="url(#edge)"'))
     .replace('height="60" viewBox="0 0 848 60"','height="126" viewBox="0 0 848 126"')
     .replace('height="60" rx="7"','height="126" rx="9"')

@@ -57,11 +57,16 @@
     <section id="activity">
       <div class="heading"><div><div class="kicker">03　/　WORKSPACE</div><h2>开发记录</h2></div><span id="date"></span></div>
       <div class="sheet activity">
-        <picture><source media="(max-width:650px)" srcset="dashboard-small.svg"><img width="848" height="126" src="dashboard.svg" alt="GitHub 公开贡献、主题语言分布和博客数据"></picture>
-        <p id="summary"></p>
-        <h3>听雨站</h3>
-        <img width="848" height="126" src="town.svg" alt="随季节更换风景的海边列车">
-        <p>一颗星代表 Aemeath 的一个 Star，最多画 320 颗。主题最近 30 天每次提交点亮一扇窗，最多 24 扇。每个互联站点在轨道下方留下一站。发布新文章后，邮筒会挂一星期的小信封。</p>
+        <picture><source media="(max-width:650px)" srcset="dashboard-small.svg"><img width="848" height="190" src="dashboard.svg" alt="听雨站纪念票，包含列车动画、星标、互联站点、博客文章和近 30 天贡献（含私仓）"></picture>
+        <p class="scenery">Aemeath 每收到一个 Star，夜空就多一颗星。主题近 30 天的每次提交会点亮一扇窗，最多显示 320 颗星和 24 扇窗。轨道下的圆点对应互联站点。博客一更新，信箱上就会挂一封信，七天后取下。</p>
+        <div id="breakdown" hidden>
+          <h3><span id="summary"></span><span class="scope">含私仓</span></h3>
+          <div class="calendar" id="calendar" role="group" aria-label="每天的贡献，点选查看日期和次数"></div>
+          <div class="reading" id="reading" aria-live="polite"></div>
+          <h3>Aemeath 语言占比</h3>
+          <div class="language-bar" id="bar" aria-hidden="true"></div>
+          <ul class="legend" id="legend" aria-label="各语言占仓库代码字节的比例"></ul>
+        </div>
         <div class="links"><a href="https://rainzt.cn/archive/">文章归档 ↗</a><a href="https://github.com/Jarvis0227/Jarvis0227">查看实现 ↗</a></div>
       </div>
     </section>

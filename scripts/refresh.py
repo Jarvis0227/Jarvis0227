@@ -105,9 +105,20 @@ def articles(data):
 def activity(data):
     weeks = json.loads(data)["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
     days = [row for week in weeks for row in week["contributionDays"]][-30:]
-    if len(days) != 30 or not all(type(d["contributionCount"]) is int for d in days):
+    # GitHub includes anonymized private contributions when the profile owner opts in.
+    # Only publish dates and daily totals, never repository or event details.
+    if len(days) != 30:
         raise ValueError("Incomplete calendar")
-    return days
+    result = []
+    for row in days:
+        day = datetime.strptime(row["date"], "%Y-%m-%d").date()
+        count = row["contributionCount"]
+        if type(count) is not int or count < 0:
+            raise ValueError("Invalid contribution count")
+        if result and (day - timedelta(days=1)).isoformat() != result[-1]["date"]:
+            raise ValueError("Discontinuous calendar")
+        result.append(dict(date=day.isoformat(), contributionCount=count))
+    return result
 
 
 def languages(data):

@@ -40,6 +40,18 @@ form{margin-top:15px;gap:12px}input{flex:1;background:var(--mist)}
 .browser>div{height:35px;gap:6px;position:relative;padding:0 13px}.browser i{background:#fa93a7;width:9px;height:9px;border-radius:50%}.browser i+i{background:#ffcb71}.browser i+i+i{background:#72cec4}
 .browser samp{position:absolute;left:50%;transform:translateX(-50%);color:#557087}
 .activity p{font-size:14px}footer{text-align:center;color:var(--soft);padding:20px 0 40px}
+.scenery{padding-bottom:20px;border-bottom:1px dashed var(--line)}
+#breakdown h3{font-size:16px;margin:20px 0 12px}
+.scope{display:inline-block;margin-left:9px;padding:1px 8px;border-radius:6px;background:#e2f6f0;color:#256c62;font-size:12px;font-weight:600;vertical-align:2px}
+.calendar{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:4px}
+.calendar button{border:0;border-radius:5px;min-height:24px;padding:0;background:#edf3fa}
+.calendar button[data-level="1"]{background:#cbe5f9}.calendar button[data-level="2"]{background:#93cbf7}
+.calendar button[data-level="3"]{background:#67a7eb}.calendar button[data-level="4"]{background:#437fcd}
+.calendar button:is(:hover,:focus-visible,[aria-pressed=true]){outline:2px solid #365884;outline-offset:1px}
+.reading{margin-top:8px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.language-bar{height:10px;border-radius:5px;display:flex;overflow:hidden;gap:2px}
+.legend{display:flex;flex-wrap:wrap;list-style:none;gap:5px 18px;padding:0;margin:10px 0 24px;font-size:13px;color:var(--soft)}
+.legend li:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--dot);margin-right:6px}
 @media(max-width:650px){
   header,main{padding:0 12px}header{height:auto;flex-wrap:wrap;gap:14px;padding-block:16px}
   nav{order:3;width:100%;justify-content:space-around;gap:5px;font-size:14px}
@@ -48,5 +60,7 @@ form{margin-top:15px;gap:12px}input{flex:1;background:var(--mist)}
   .sites{gap:5px}.sites label{display:block;font-size:12px}.sites select{display:block;width:100%;margin-top:4px;padding:6px;font-size:13px}#swap{width:34px;min-height:34px;margin-top:24px}
   .primary{padding-inline:10px}form{gap:5px}.switcher{gap:2px}.switcher button{font-size:12px;padding:3px 7px}
   .links{gap:5px 14px;font-size:13px;padding-bottom:6px}.note{font-size:12px}
-  .activity picture img{aspect-ratio:390/200}body{font-size:14px}
+  .calendar{grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+  .calendar button{min-height:26px}
+  .activity picture img{aspect-ratio:390/184}body{font-size:14px}
 }
