@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  我是 <strong>Rain</strong>，在「<a href="https://rainzt.cn/">朝朝听雨</a>」写博客，也在维护博客主题 <a href="https://github.com/Jarvis0227/Aemeath">Aemeath</a>。
+  我是 <strong>Rain</strong>，在「<a href="https://rainzt.cn/">朝朝听雨</a>」写博客。
 </p>
 
 <p align="center">
@@ -14,10 +14,10 @@
 </p>
 
 <p align="center">
-  <a href="https://rainzt.cn/archive/">文章归档</a> ·
-  <a href="https://github.com/Jarvis0227/Aemeath">主题源码</a> ·
+  <a href="https://rainzt.cn/archive/" title="文章归档">文章</a> ·
+  <a href="https://github.com/Jarvis0227/Aemeath" title="Aemeath 主题源码">Aemeath</a> ·
   <a href="https://rainzt.cn/chat/">听雨茶室</a> ·
-  <a href="https://github.com/Jarvis0227/federated-chat">茶室接入</a>
+  <a href="https://github.com/Jarvis0227/federated-chat" title="听雨茶室接入指南">接入指南</a>
 </p>
 
 <p align="center">
