@@ -19,7 +19,7 @@
 <a href="https://jarvis0227.github.io/Jarvis0227/#map">
   <picture>
     <source media="(max-width: 700px)" srcset="./docs/network-small.svg">
-    <img width="100%" src="./docs/network.svg" alt="听雨茶室互联地图 · 信封为同步演示，点击选择站点">
+    <img width="100%" src="./docs/network.svg" alt="听雨茶室 · 站点每天轮换位置，点击地图模拟传信">
   </picture>
 </a>
 

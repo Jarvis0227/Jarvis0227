@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {network} from '../docs/map.mjs';
+import {dailySites,network} from '../docs/map.mjs';
 import {ticket} from './ticket.mjs';
 import {town} from './town.mjs';
 
@@ -38,7 +38,7 @@ const panorama=town(track,data);
 write('preview.svg',browser());
 for(const small of [false,true]){
   const suffix=small?'-small.svg':'.svg';
-  write('network'+suffix, network(data.sites,small,avatar));
+  write('network'+suffix, network(dailySites(data.sites,data.day),small,avatar));
   write('dashboard'+suffix, ticket(data,small?town(track,data,25):panorama,small));
 }
 write('town.svg',panorama);

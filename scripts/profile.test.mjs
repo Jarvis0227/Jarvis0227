@@ -1,7 +1,7 @@
 import {readFileSync, statSync} from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {network,stations} from '../docs/map.mjs';
+import {dailySites,network,stations,route} from '../docs/map.mjs';
 import {ticket} from './ticket.mjs';
 import {town} from './town.mjs';
 
@@ -15,6 +15,7 @@ test('maps grow without collisions at desktop and phone widths',()=>{
       const sites=Array.from({length:n},(_,i)=>({name:'site '+i,id:String(i)}));
       const {points,w,h}=stations(sites,small);
       assert.equal(points.length,n);
+      assert.equal(new Set(points.map(p=>p.radius)).size,1);
       points.forEach(({x,y,radius},i)=>{
         assert.ok(x>radius && x+radius<w && y>radius && y+radius+21<h);
         for (const b of points.slice(i+1)){
@@ -26,6 +27,26 @@ test('maps grow without collisions at desktop and phone widths',()=>{
   const map=network([{name:'A&<B>',id:'rain'}],true,()=>null);
   assert.ok(map.includes('A&amp;&lt;B&gt;'));
   assert.ok(!map.includes('undefined'));
+});
+
+test('no member owns a seat or acts as a mandatory relay',()=>{
+  const sites=Array.from({length:9},(_,i)=>({id:String(i),name:'site '+i}));
+  const dates=sites.map((_,i)=>'2026-12-0'+(i+1));
+  const cycles=dates.map(day=>dailySites(sites,day));
+  for(let i=0;i<sites.length;i++){
+    assert.equal(new Set(cycles.map(row=>row[i].id)).size,sites.length);
+  }
+  assert.deepEqual(dailySites([...sites].reverse(),dates[0]),cycles[0]);
+  for(const small of [false,true]){
+    const {points}=stations(sites,small);
+    const svg=network(sites,small,()=>null);
+    assert.equal((svg.match(/class="rim"/g)||[]).length,sites.length);
+    assert.ok(!svg.includes('data-wire'));
+    for(const a of points)for(const b of points){
+      const d=route(a,b);
+      assert.ok(d.startsWith('M'+a.x+' '+a.y+'Q')&&d.endsWith(' '+b.x+' '+b.y));
+    }
+  }
 });
 
 test('station data drives the town in every season',()=>{

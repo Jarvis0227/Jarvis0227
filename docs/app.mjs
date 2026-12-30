@@ -1,4 +1,4 @@
-import {network, stations, route} from './map.mjs';
+import {dailySites, network, stations, route} from './map.mjs';
 
 const $ = id => document.getElementById(id);
 const media = matchMedia('(max-width:650px)');
@@ -75,7 +75,7 @@ function renderBreakdown({activity,languages}) {
 async function load(){
   const response=await fetch('./data.json',{cache:'no-cache'});
   if (!response.ok) throw Error('不能读取公开快照');
-  const data=await response.json(), sites=data.sites;
+  const data=await response.json(), sites=dailySites(data.sites,data.day);
   $('count').textContent=sites.length+' 站互联';
   $('date').textContent='更新于 '+data.day;
   renderBreakdown(data);
@@ -84,7 +84,10 @@ async function load(){
   for(const [index,site] of sites.entries()){
     for(const input of [from,to])input.add(new Option(site.name,index));
   }
-  to.selectedIndex=sites.length>1?1:0;
+  from.selectedIndex=Math.max(0,sites.findIndex(site=>site.id==='Jarvis0227'));
+  const guestCount=sites.length-1;
+  const distance=guestCount?1+Math.floor(Date.parse(data.day)/86400000)%guestCount:0;
+  to.selectedIndex=(from.selectedIndex+distance)%sites.length;
   let points=[],busy=false;
   function refresh(){
     const src=from.selectedIndex,dst=to.selectedIndex;
@@ -93,7 +96,6 @@ async function load(){
       el.setAttribute('aria-pressed', String(i===dst));
       el.classList.remove('arrived');
     });
-    map.querySelectorAll('[data-wire]').forEach(el=>el.classList.toggle('active',[src,dst].includes(Number(el.dataset.wire))));
     const target=sites[dst];
     $('visit').href=target.link;
     $('visit').textContent='打开「'+target.name+'」聊天室 ↗';
@@ -141,32 +143,37 @@ async function load(){
     $('delivery').hidden=true;
     map.querySelectorAll('.arrived').forEach(el=>el.classList.remove('arrived'));
     const svg=map.querySelector('svg');
-    const mid=points[0];
-    const legs=src && dst?[[points[src],mid],[mid,points[dst]]]:[[points[src],points[dst]]];
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    path.setAttribute('d',route(points[src],points[dst]));
+    path.setAttribute('stroke','#cf4d79');
+    path.setAttribute('fill','none');
+    path.setAttribute('stroke-dasharray','4 4');
+    path.setAttribute('stroke-width','2.5');
+    path.setAttribute('pointer-events','none');
+    const packet=document.createElementNS(svg.namespaceURI,'use');
+    packet.setAttribute('href','#winged-mail');
+    packet.setAttribute('pointer-events','none');
     try {
-      for(const [i,[start,end]] of legs.entries()){
-        $('status').textContent=i===0?'模拟中 · '+sites[src].name+' 发出消息':'模拟中 · 同步到 '+sites[dst].name;
-        const d=route(start,end);
-        const packet=document.createElementNS(svg.namespaceURI,'g');
-        packet.innerHTML='<circle r="17" fill="#d06692" opacity=".28"/><rect x="-12" y="-8" width="24" height="16" rx="4" fill="#fff" stroke="#b74171" stroke-width="2"/><path d="M-10 -6L0 1 10 -6" stroke="#b74171" stroke-width="2" fill="none"/>';
-        const path=document.createElementNS(svg.namespaceURI,'path');
-        path.setAttribute('d',d);
+      $('status').textContent='模拟中 · '+sites[src].name+' → '+sites[dst].name;
+      if(!reduce.matches){
+        svg.querySelector('.station').before(path);
         svg.append(packet);
         const length=path.getTotalLength();
-        const duration=reduce.matches?0:legs.length===1?1400:900;
-        if(duration) await new Promise(done=>{
+        const duration=Math.min(2100,950+length*1.6);
+        await new Promise(done=>{
           const begin=performance.now();
           function tick(now){
             const fraction=Math.max(0,Math.min(1,(now-begin)/duration));
             const p=path.getPointAtLength(length*fraction);
-            packet.setAttribute('transform','translate('+p.x+' '+p.y+')');
+            packet.setAttribute('transform','translate('+p.x+' '+p.y+') scale(1.25)');
             if(fraction<1)requestAnimationFrame(tick);else done();
           }
-          requestAnimationFrame(tick);
+          tick(begin);
         });
-        packet.remove();
       }
     }finally{
+      packet.remove();
+      path.remove();
       busy=false;controls.forEach(el=>el.disabled=false);
       if(mobile!==media.matches)draw();
     }
