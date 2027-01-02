@@ -1,5 +1,5 @@
 {
-  "day": "2027-01-01",
+  "day": "2027-01-02",
   "stars": 160,
   "sites": [
     {
@@ -69,10 +69,6 @@
     ]
   },
   "activity": [
-    {
-      "date": "2026-12-03",
-      "contributionCount": 1
-    },
     {
       "date": "2026-12-04",
       "contributionCount": 0
@@ -187,7 +183,11 @@
     },
     {
       "date": "2027-01-01",
-      "contributionCount": 1
+      "contributionCount": 8
+    },
+    {
+      "date": "2027-01-02",
+      "contributionCount": 0
     }
   ],
   "languages": {
